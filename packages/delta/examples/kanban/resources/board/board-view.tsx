@@ -92,7 +92,7 @@ export function BoardView(): JSX.Element {
   });
   const title$ = board.data.map((d) => {
     if (!d) return "";
-    return Object.values(d.kanban_boards)[0]?.title ?? "";
+    return d.kanban_boards.title;
   });
 
   return (

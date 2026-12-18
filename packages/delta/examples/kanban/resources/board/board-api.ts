@@ -24,9 +24,9 @@ export interface Board  { id: number; owner_id: number; title: string }
 export interface Column { id: number; kanban_boards_id: number; owner_id: number; title: string; position: number }
 export interface Card   { id: number; kanban_columns_id: number; owner_id: number; title: string; position: number }
 
-/** What `board:1` holds: the board, its columns and their cards, each by id. */
+/** What `board:1` holds: the board and its columns and cards keyed by id. */
 export interface BoardDoc {
-  kanban_boards:  Record<number, Board>;
+  kanban_boards:  Board;
   kanban_columns: Record<number, Column>;
   kanban_cards:   Record<number, Card>;
 }

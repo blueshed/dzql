@@ -20,7 +20,7 @@
  *
  * Who people are is the app's: `personOf(id)` reads its own collection, and the identity it answers
  * is what `owns` and the ledger see. The links and sessions are kept by a `LinkStore`: SQLite's here
- * (`sqliteLinkStore`), Postgres's in dzql. They are not documents: nobody opens them.
+ * (`sqliteLinkStore`), Postgres's in @blueshed/delta/postgres/auth-link. They are not documents: nobody opens them.
  *
  *   const auth = linkAuth({ store: sqliteLinkStore(db), personOf, people });
  *   wireAuth(ws, auth);
@@ -38,7 +38,7 @@ export type KeptSession = { person: number; expires: string };
 
 /**
  * Where the links and sessions are kept, by the hash of their token: SQLite's (`sqliteLinkStore`) or
- * dzql's Postgres. Times are ISO strings. `useLink` uses a link that can be used, and only one such:
+ * Delta's Postgres. Times are ISO strings. `useLink` uses a link that can be used, and only one such:
  * two taps at once, one session.
  */
 export interface LinkStore {

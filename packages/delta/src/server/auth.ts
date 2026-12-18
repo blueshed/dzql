@@ -1,7 +1,7 @@
 /**
  * Auth — pluggable authentication contract for delta-doc.
  *
- * Delta does not ship an authentication scheme. Instead it exposes a single
+ * Delta ships link and JWT providers. Each implements the same
  * extension point — the `DeltaAuth<Identity>` interface — and a wiring helper
  * (`wireAuth`) that plugs an implementation into the WebSocket action router.
  *
@@ -12,7 +12,7 @@
  * the URL-token flaw impossible to introduce.
  *
  * A reference JWT implementation, which checks passwords in Postgres, is
- * dzql's (`dzql/auth-jwt`). With your own:
+ * available at `@blueshed/delta/auth-jwt`. With your own:
  *
  *   import { wireAuth, type DeltaAuth } from "@blueshed/delta/auth";
  *
