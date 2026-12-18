@@ -5,7 +5,7 @@
  * sequences unchanged. Each is one transaction, as the tables' owner (`asOwner`):
  * every row, past the policies the documents' paths make.
  */
-import type { Pool } from "pg";
+import type { Pool } from "./pool";
 import { isoTime, lastId, q, type Schema, type Snapshot } from "@blueshed/delta/backend";
 import { asOwner, seqOf } from "./sql";
 import { rowJson } from "../compile/opens";

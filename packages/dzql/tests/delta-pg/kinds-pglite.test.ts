@@ -5,7 +5,7 @@
  * registrations do (dzql's thin client keeps its memory documents beside it).
  */
 import { afterAll, afterEach, beforeAll, describe, expect, test } from "bun:test";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import { applyFramework, applySql, createDocListener, defineDoc, defineSchema, docTypeFromDef, generateSql } from "../../src/postgres";
 import { openPglite } from "../../src/postgres/pglite";
 import { createLocal } from "@blueshed/delta/local";

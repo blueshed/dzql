@@ -5,12 +5,12 @@
  * and the text is pinned.
  */
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import { setLogLevel } from "@blueshed/delta/logger";
 import { cinemaApp, pathSchema } from "@blueshed/delta/testing";
 import { applyFramework, applySql, generateSql, importTables } from "../../src/postgres";
 import { sharedPglite } from "../helpers/pglite";
-import { compileRefs } from "../../src/compile/refs";
+import { compileRefs } from "../../../delta/src/compile/refs";
 
 setLogLevel("silent");
 

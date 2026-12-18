@@ -7,7 +7,7 @@
  * On PGlite: app-store-compiled-pglite.test.ts.
  */
 import { afterAll, beforeAll, describe, expect, spyOn, test } from "bun:test";
-import { Pool } from "pg";
+import { Pool } from "@blueshed/delta/postgres";
 import { setLogLevel } from "@blueshed/delta/logger";
 import { createTable } from "@blueshed/delta/migrations";
 import { defineDoc, defineSchema, openStore } from "../../src/postgres";

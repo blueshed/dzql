@@ -6,7 +6,7 @@
  * session's number coming round again in the next story has no undo of the last one's. The
  * documents' versions and the ops log only grow, and the listener reads them by position: kept.
  */
-import type { Pool } from "pg";
+import type { Pool } from "./pool";
 import { q, type Schema, type Snapshot } from "@blueshed/delta/backend";
 import { exportTables, importTables } from "./carry";
 

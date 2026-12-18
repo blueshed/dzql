@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "packageManager": "bun@1.4.4",
+  "packageManager": "bun@1.4.5",
   "engines": {
-    "bun": ">=1.4.3"
+    "bun": ">=1.4.5"
   },
   "scripts": {
     "dev": "bun --hot src/routes.ts --model",
@@ -20,15 +20,13 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@blueshed/delta": "^1.2.0",
+    "@blueshed/delta": "^1.4.0",
     "@electric-sql/pglite": "^0.5.4",
-    "dzql": "^0.14.0",
-    "lucide": "^1.46.0",
-    "pg": "^8.22.0"
+    "dzql": "^0.15.0",
+    "lucide": "^1.46.0"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.4",
-    "@types/pg": "^8.20.0"
+    "@types/bun": "^1.4.4"
   },
   "claudeSkills": [
     "dzql"

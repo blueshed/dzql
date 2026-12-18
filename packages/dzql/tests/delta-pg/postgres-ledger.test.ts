@@ -3,7 +3,7 @@
  * inverse, in the write's transaction, in the database every process shares.
  */
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from "bun:test";
-import { Pool } from "pg";
+import { Pool } from "@blueshed/delta/postgres";
 import { createDocListener, defineDoc, docTypeFromDef, type DocType } from "../../src/postgres";
 import { createWs } from "@blueshed/delta/server";
 import { createLocal } from "@blueshed/delta/local";

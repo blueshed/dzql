@@ -4,7 +4,7 @@
  * runs in process (PGlite): the same stored functions as a server.
  */
 import { describe, test, expect, beforeAll, afterAll } from "bun:test";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import { joinPath, splitPath } from "@blueshed/delta/core";
 import { applyFramework, applySql, defineDoc, defineSchema, generateSql } from "../../src/postgres";
 import { openPglite } from "../../src/postgres/pglite";

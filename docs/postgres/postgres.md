@@ -1,6 +1,6 @@
 # Postgres (a server, or PGlite in process)
 
-The imports are `dzql/postgres`, `dzql/pglite`, `dzql/auth-link` and `dzql/auth-jwt`; the commands
+Delta provides `@blueshed/delta/postgres`, `@blueshed/delta/pglite`, `@blueshed/delta/postgres/auth-link` and `@blueshed/delta/auth-jwt`. DZQL re-exports them as `dzql/postgres`, `dzql/pglite`, `dzql/auth-link` and `dzql/auth-jwt`; the commands
 are `dzql sql`, `dzql init`, `dzql migrate` and `dzql link`. The definitions are delta's, and so is
 its manual (the `delta-doc` skill): this page is what Postgres adds.
 
@@ -11,7 +11,7 @@ documents.
 ```ts
 import { createWs } from "@blueshed/delta/server";
 import { serve } from "@blueshed/delta/serve";
-import { openStore } from "dzql/postgres";
+import { openStore } from "@blueshed/delta/postgres";
 import { schema, docs } from "./schema";
 
 const ws = createWs();
@@ -32,7 +32,7 @@ below. The steps it takes are below, for a database something else sets up; the
 documents' step is one call, `registerDocs(ws, pool, schema, docs, customDocs, options)`, which
 takes what delta's SQLite `registerDocs` takes (`ledger`, `who`, `auth`, `owns`, `shared`; and
 `namespace`), awaited: an app moving from SQLite changes its import. Its options are in
-`packages/dzql/src/postgres/register.ts`, `openStore`'s in `app-store.ts`. Signing in: delta-doc's `auth.md` (on Postgres,
+`packages/delta/src/postgres/register.ts`, `openStore`'s in `app-store.ts`. Signing in: delta-doc's `auth.md` (on Postgres,
 `postgresLinkStore` from `dzql/auth-link`); who may open what: below, and `rls.md`.
 
 ## Setting up the database
@@ -124,11 +124,11 @@ delta's path cases, on the seed and after writes, and its text.
 | Checking a write's fields | `_delta_assert_fields` itself, per collection and set of columns; another set (a walk's, another version's) by the columns given |
 | A write's row SQL: lock, store a replace, mint an id, clear a moment, is it there, read, store an add | `_delta_row_lock`, `_delta_row_put`, `_delta_next_id`, `_delta_row_clear_moment`, `_delta_row_there`, `_delta_row_read`, `_delta_row_add`, per collection |
 | The ledger's reads: a document whole (a walk's guard), a field the same, a row beyond the document | `dzql_open_whole__<doc>` via `_delta_open`; `_delta_same`, `_delta_row_standing`, per collection. An entry's inverse is taken from the rows the write touched, as it found them (`_delta_apply`'s `before`), never the whole document |
-| An index for each column a document looks rows up by: a `refs` or `cascadeOn` column, a scope's column, an `owns` path's hop | `idx_<table>_<column>` on (column, id), beside the parent keys' and the temporal (id, valid_to) (`packages/dzql/src/compile/indexes.ts`) |
+| An index for each column a document looks rows up by: a `refs` or `cascadeOn` column, a scope's column, an `owns` path's hop | `idx_<table>_<column>` on (column, id), beside the parent keys' and the temporal (id, valid_to) (`packages/delta/src/compile/indexes.ts`) |
 | A collection's definition, a table's serial | `_delta_collection`, `_delta_serial_new`, `_delta_serial_past`, per collection |
 | Who may have a document (`owns` as a path), and a write that keeps it in reach | `dzql_owns__<doc>`; `_delta_keeps_reach`, asked by `delta_apply` |
 | May the person have a document that holds a row (the table's row-level security) | `dzql_may__<coll>`, the policy `dzql_owns`, put on by `_delta_govern` |
-| No two current rows overlap (`noOverlap`), and what `$<k>` names | `_delta_overlaps_hold` and each table's `excl_<table>_<start>_<end>` (`packages/dzql/src/compile/overlaps.ts`); `_delta_refs_of` |
+| No two current rows overlap (`noOverlap`), and what `$<k>` names | `_delta_overlaps_hold` and each table's `excl_<table>_<start>_<end>` (`packages/delta/src/compile/overlaps.ts`); `_delta_refs_of` |
 | What a remove takes with it, and what a moved row carries | `dzql_cascade_remove__<coll>`, `dzql_cascade_rows__<coll>`, `dzql_hanging_rows__<coll>`, via `_delta_cascade_remove`, `_delta_cascade_rows`, `_delta_hanging_rows` |
 
 Three rules follow:
@@ -156,7 +156,7 @@ The `dzql_*` functions are internal: call `delta_open` / `delta_apply` and their
 
 Several servers of one app on one database, started one after another as a deploy rolls, and
 restarted when they fail. What `openStore` does so that none breaks another
-(`packages/dzql/src/postgres/app-store.ts`, `bootstrap.ts`, `migrate.ts`):
+(`packages/delta/src/postgres/app-store.ts`, `bootstrap.ts`, `migrate.ts`):
 
 - **A server starting changes nothing the others use, unless its documents are new.** The
   framework and the compiled SQL are applied together, in one transaction, and only when they are
@@ -182,12 +182,12 @@ restarted when they fail. What `openStore` does so that none breaks another
   made not undoable a batch at a time before the migration begins, and `_delta_fences` keeps how
   far that has gone, so the transaction that alters the tables reads only the entries written
   since. A migration that then fails has still fenced them.
-- **The pool.** `openStore({ pool })` takes pg's `PoolConfig` (`max`, `ssl`,
-  `statement_timeout`, `idleTimeoutMillis`, ...), opened at the URL, or a `Pool` of the app's own,
+- **The pool.** `openStore({ pool })` takes Delta's `PoolConfig` (`max`, `ssl`,
+  `statement_timeout`, `options`, `application_name`), opened at the URL, or a `Pool` from `@blueshed/delta/postgres` of the app's own,
   used as it is and never ended by the store (in a `namespace`, its connections must run in it:
   `options: "-c search_path=<schema>"`). An idle connection the server ends (a restart, a failover)
   is logged and replaced, never thrown.
-- **A real session.** The listener's `LISTEN`, the session-level advisory locks (the listener's
+- **A real session.** Allow two extra connections per listener beyond `max`. Bun owns the notification connection and Delta reserves a separate session for its holder lock. The listener's `LISTEN`, the session-level advisory locks (the listener's
   holder, the open's turn, the migrations') and the session-level `dzql.definer` setting need a
   connection that stays the server's: a pooler in transaction mode (PgBouncer's
   `pool_mode = transaction`, a provider's "pooled" URL on port 6543 and the like) cannot carry
@@ -207,7 +207,7 @@ restarted when they fail. What `openStore` does so that none breaks another
 
 ## Gotchas
 
-- `bun add pg`, and `bun add -d @types/pg` to type-check (dzql ships TS source).
+- Bun 1.4.5 or later supplies the driver. Replace imports from `pg` with `Pool` and `PoolClient` from `@blueshed/delta/postgres`.
 - A scope's values are compiled into each document's reads: a column given several conditions
   (`{ lng: [">=:west", "<=:east"] }`) is a condition each, and a timestamptz's value in ISO 8601's
   basic format (`20261020T0800Z`) is read as the instant it names, as delta's `nameInstant` reads it.
@@ -238,7 +238,7 @@ restarted when they fail. What `openStore` does so that none breaks another
   single root row is not there, which the listener answers 404.
 - Write through `delta_apply` (the listener, or `delta_apply_as` from SQL), never a raw
   `INSERT`: only that path versions, logs and NOTIFYs (`sql.md`).
-- A hand-written `DocType` hears only its own writes (`DocType` in `packages/dzql/src/postgres/registry.ts`).
+- A hand-written `DocType` hears only its own writes (`DocType` in `packages/delta/src/postgres/registry.ts`).
 - **A write tells every open document that holds a row it touched, in its own transaction**: that
   is what makes each change arrive whole and in order. A row held by many open documents (a feed
   per person, each holding the same new post) costs the write one telling for each. Keep

@@ -6,13 +6,13 @@
  * delta's `migrationCases` asks (migrations-from-empty.test.ts, on the Postgres server too).
  */
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import { createLocal } from "@blueshed/delta/local";
 import { setLogLevel } from "@blueshed/delta/logger";
 import { defineDoc, defineSchema } from "@blueshed/delta/backend";
 import { addColumn, createTable } from "@blueshed/delta/migrations";
 import { applyFramework, applySql, createDocListener, docTypeFromDef, generateSql } from "../../src/postgres";
-import { migrate } from "../../src/postgres/migrate";
+import { migrate } from "@blueshed/delta/postgres";
 import { openPglite } from "../../src/postgres/pglite";
 
 setLogLevel("silent");

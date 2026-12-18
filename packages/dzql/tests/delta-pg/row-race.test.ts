@@ -6,7 +6,7 @@
  * review-findings, "Finding #1"). Temporal rows keep their versions, and are asked the same.
  */
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import { applyDefined, applyFramework, newPool } from "./setup";
 import { defineDoc } from "../../src/postgres";
 

@@ -5,7 +5,7 @@
  * applied. Uses the compose stack by default.
  */
 import { describe, test, expect, beforeAll, beforeEach, afterAll, setSystemTime } from "bun:test";
-import { Pool } from "pg";
+import { Pool } from "@blueshed/delta/postgres";
 import { SignJWT } from "jose";
 import { jwtAuth } from "../../src/postgres/auth-jwt";
 import {

@@ -6,7 +6,7 @@
  * opened once and closed, which leaves their names behind in `_delta_versions`.
  * The write's cost should not grow with them.
  */
-import { Pool } from "pg";
+import { Pool } from "@blueshed/delta/postgres";
 import { createDocListener, defineDoc, defineSchema, docTypeFromDef, generateSql } from "../../src/postgres";
 import { createWs } from "@blueshed/delta/server";
 import { setLogLevel } from "@blueshed/delta/logger";

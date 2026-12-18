@@ -4,7 +4,7 @@
  * a delete and an insert, so the Shed's guard on UPDATE never fired (its run 2, stage 5).
  */
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import { createWs } from "@blueshed/delta/server";
 import { setLogLevel } from "@blueshed/delta/logger";
 import { mockClient, sendAndAwait } from "@blueshed/delta/testing";

@@ -32,3 +32,14 @@ test("every dzql path the examples, skills and docs name is exported", async () 
   const missing = [...said].filter(([path]) => !names.has(path) && !path.startsWith("dzql/examples/"));
   expect(missing).toEqual([]);
 });
+
+test("DZQL re-exports Delta's Postgres implementation", async () => {
+  const delta = await import("@blueshed/delta/postgres");
+  const dzql = await import("dzql/postgres");
+  expect(dzql.openStore).toBe(delta.openStore);
+  expect(dzql.generateSql).toBe(delta.generateSql);
+  expect(dzql.Pool).toBe(delta.Pool);
+  expect((await import("dzql/pglite")).openPglite).toBe((await import("@blueshed/delta/pglite")).openPglite);
+  expect((await import("dzql/auth-link")).postgresLinkStore).toBe((await import("@blueshed/delta/postgres/auth-link")).postgresLinkStore);
+  expect((await import("dzql/auth-jwt")).jwtAuth).toBe((await import("@blueshed/delta/auth-jwt")).jwtAuth);
+});

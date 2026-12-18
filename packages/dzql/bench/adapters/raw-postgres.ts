@@ -9,7 +9,7 @@
  *   WITH _ AS (SELECT set_config('app.user_id', $3, true))
  *   UPDATE bench_items SET value = $1 WHERE id = $2;
  */
-import { Pool } from "pg";
+import { Pool } from "@blueshed/delta/postgres";
 import type { Adapter } from "../adapter";
 import { applyBenchSchema, assertHeldByRls, seedBenchRows, BENCH_USER_ID } from "../schema";
 

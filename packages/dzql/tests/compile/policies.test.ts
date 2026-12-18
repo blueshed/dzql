@@ -7,13 +7,13 @@
  * and one dzql governed before let go. And the text, for delta's permission documents and a board's.
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import { PGlite } from "@electric-sql/pglite";
 import { defineDoc, defineSchema, q } from "@blueshed/delta/backend";
 import { permissionDocs, permissionSchema, permissionSeed } from "@blueshed/delta/testing";
 import { applyFramework, applySql, generateSql, importTables } from "../../src/postgres";
 import { pglitePool } from "../../src/postgres/pglite";
-import { compilePolicies } from "../../src/compile/policies";
+import { compilePolicies } from "../../../delta/src/compile/policies";
 import { pgliteAs } from "../helpers/pglite";
 
 // a board: its lists and their cards hang from it; its labels from nothing; a card is its author's too

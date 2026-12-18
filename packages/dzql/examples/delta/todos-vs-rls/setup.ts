@@ -9,7 +9,7 @@
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { Pool } from "pg";
+import { Pool } from "@blueshed/delta/postgres";
 import { applyFramework, applySql, defineDoc, defineSchema, generateSql } from "../../../src/postgres";
 import type { DeltaAuth } from "@blueshed/delta/auth";
 

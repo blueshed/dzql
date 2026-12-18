@@ -26,13 +26,13 @@
  * undo and redo among them, run with them in place.
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import { createLocal } from "@blueshed/delta/local";
 import { setLogLevel } from "@blueshed/delta/logger";
 import { pathDocs, pathPublicDocs, pathSchema, pathSeed } from "@blueshed/delta/testing";
 import { applyFramework, applySql, createDocListener, docTypeFromDef, generateSql, importTables } from "../../src/postgres";
 import { sharedPglite } from "../helpers/pglite";
-import { compileLedger } from "../../src/compile/ledger";
+import { compileLedger } from "../../../delta/src/compile/ledger";
 
 setLogLevel("silent");
 

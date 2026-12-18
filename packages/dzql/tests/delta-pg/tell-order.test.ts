@@ -11,7 +11,7 @@
  * first row before either asks for its second.
  */
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import { applyDefined, applyFramework, newPool } from "./setup";
 import { defineDoc } from "../../src/postgres";
 

@@ -15,7 +15,7 @@
  * (tests/delta) walk every inverse back, undo and redo.
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import { setLogLevel } from "@blueshed/delta/logger";
 import { pathDocs, pathPublicDocs, pathSchema, pathSeed } from "@blueshed/delta/testing";
 import { applyFramework, applySql, generateSql, importTables } from "../../src/postgres";

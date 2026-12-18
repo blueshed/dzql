@@ -9,7 +9,7 @@
  *   docker compose down -v
  */
 import { describe, test, expect, beforeAll, beforeEach, afterAll } from "bun:test";
-import { Pool } from "pg";
+import { Pool } from "@blueshed/delta/postgres";
 import {
   createDocListener,
   docTypeFromDef,

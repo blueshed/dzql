@@ -5,7 +5,7 @@
  * it, in this process (PGlite); and its refusals, by its own name, as SQLite's.
  */
 import { afterAll, afterEach, beforeAll, describe, expect, test } from "bun:test";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import { createLocal } from "@blueshed/delta/local";
 import { setLogLevel } from "@blueshed/delta/logger";
 import { defineDoc, q } from "@blueshed/delta/backend";

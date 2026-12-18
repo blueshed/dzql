@@ -12,7 +12,7 @@
  * transition ops (add / replace / remove) on the custom doc's own shape.
  */
 import { describe, test, expect, beforeAll, beforeEach, afterAll, afterEach } from "bun:test";
-import { Pool } from "pg";
+import { Pool } from "@blueshed/delta/postgres";
 import {
   createDocListener,
   defineCustomDoc,

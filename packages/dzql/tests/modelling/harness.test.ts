@@ -423,6 +423,8 @@ describe("stories harness", () => {
     const first = toldOf(told).slice(0, 1); // signed in, it passes with the rest of leave's (below, under October's clock)
     const wrong = { ...told, stories: keyed(first), signIn: (name: string) => (name === "visitor" ? undefined : { path: "/login", form: { email: `${name}@leave.example`, password: "not-it" } }) };
     // each story fails, saying so, and the run goes no further (cafe-e's feedback: it was a stack trace)
+    const broken = { ...wrong, signIn: () => { throw new Error("sign-in setup failed"); } };
+    await expect(run(leave, broken)).rejects.toThrow("sign-in setup failed");
     const report = await run(leave, wrong);
     expect(report.outcomes.map((o) => o.failures)).toEqual([["ann could not sign in at /login: 303"]]);
     expect(report.failed).toBe(1);

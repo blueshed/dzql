@@ -3,8 +3,8 @@
  * database, programmatically. Alternative to copying the files into a
  * consumer's `init_db/` directory.
  *
- *   import { Pool } from "pg";
- *   import { applyFramework } from "dzql/postgres";
+ *   import { Pool } from "./pool";
+ *   import { applyFramework } from "@blueshed/delta/postgres";
  *
  *   const pool = new Pool({ connectionString: process.env.DATABASE_URL });
  *   await applyFramework(pool);
@@ -17,7 +17,7 @@
  * For docker-entrypoint-initdb.d workflows, use `dzql init` to
  * copy the same files into a directory the image can mount.
  */
-import type { Pool, PoolClient } from "pg";
+import type { Pool, PoolClient } from "./pool";
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -59,7 +59,7 @@ const FRAMEWORK_SQL_DIR = join(import.meta.dir, "..", "sql");
 
 /** Absolute paths to the framework SQL files, in apply-order.
  *  Filters to `001*-*.sql` — siblings like `auth-jwt.sql` are applied
- *  separately (see `dzql/auth-jwt` → `applyAuthJwtSchema`). */
+ *  separately (see `@blueshed/delta/auth-jwt` → `applyAuthJwtSchema`). */
 export function frameworkSqlFiles(): string[] {
   return readdirSync(FRAMEWORK_SQL_DIR)
     .filter((f) => /^001[a-z]?-.+\.sql$/.test(f))

@@ -6,7 +6,7 @@
  * 23P01, which the listener answers 409.
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import { bookedApp } from "@blueshed/delta/testing";
 import { applyFramework, applySql, generateSql, importTables } from "../../src/postgres";
 import { openPglite } from "../../src/postgres/pglite";

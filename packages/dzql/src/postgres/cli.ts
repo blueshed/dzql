@@ -7,10 +7,7 @@
 import { parseArgs } from "node:util";
 import { resolve, basename, join, dirname } from "node:path";
 import { mkdirSync, copyFileSync, existsSync, readFileSync, writeFileSync, statSync } from "node:fs";
-import { generateSql } from "./codegen";
-import { frameworkSqlFiles } from "./bootstrap";
-import { authJwtSqlFile } from "./auth-jwt-sql";
-import type { Schema, DocDef } from "./index";
+import { generateSql, frameworkSqlFiles, authJwtSqlFile, type Schema, type DocDef } from "@blueshed/delta/postgres";
 
 import pkg from "../../package.json";
 const PKG_VERSION = pkg.version; // read as the MCP server reads it (src/cli/mcp.ts)
@@ -273,7 +270,7 @@ async function cmdMigrate(target: string | undefined, values: Record<string, unk
   if (!existsSync(dir)) usageError(`no migrations folder at ${dir} (--dir)`);
 
   let answer: unknown;
-  const pg = await import("./migrate");
+  const pg = await import("@blueshed/delta/postgres");
   const pool = await (await import("./pglite")).openDatabase(isUrl ? target : path);
   try {
     const list = await pg.fromFolder(dir);

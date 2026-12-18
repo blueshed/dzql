@@ -3,7 +3,7 @@
  * caller for RLS and applying in one call, its document compiled from its
  * definition (generateSql's).
  */
-import { Pool } from "pg";
+import { Pool } from "@blueshed/delta/postgres";
 import type { Adapter } from "../adapter";
 import { applyBenchSchema, assertHeldByRls, seedBenchRows, BENCH_DOC_NAME, BENCH_USER_ID } from "../schema";
 

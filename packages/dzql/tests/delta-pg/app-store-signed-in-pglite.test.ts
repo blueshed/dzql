@@ -46,6 +46,7 @@ const counted = defineCustomDoc<string, Person>("count:", {
 
 function store() {
   const s = openStore<Person>({
+    database: ":memory:",
     schema: [people, notes],
     migrations: [
       { app: "people", list: peopleHistory, schema: people },

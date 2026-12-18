@@ -35,8 +35,7 @@ migrations and its rows carried with `exportTables` and `importTables`, by its e
 - **SQLite** (`migrate`, then `registerDocs(ws, db, …)`, `./sqlite`): more rows, a schema that
   changes on kept data; processes may share the file but hear only their own writes live
   (`sqlite.md`).
-- **Postgres**: servers that share the data, people who see only their own: the next step is
-  dzql's, not delta's (`postgres.md`).
+- **Postgres**: servers that share the data, people who see only their own: use `@blueshed/delta/postgres` (`postgres.md`).
 - **Memory, source, static**: not tables (`kinds.md`).
 
 The two table backends take one schema and one set of `defineDoc`s; `./json` and `./sqlite` each
@@ -52,7 +51,7 @@ next id follows on. The ledger does not: undo history starts fresh.
 
 ## The same on every table backend
 
-`src/cases/path.ts` asks each of them (dzql answers the same cases for Postgres):
+`src/cases/path.ts` asks each of them (Delta answers the same cases for Postgres):
 
 - One scope rule, single or list (`scope.md`); one error table (`paths.md`).
 - A replace of a row is the row; `add /<coll>/-` takes the next serial (`paths.md`).

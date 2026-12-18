@@ -21,7 +21,7 @@ export const changes = [createTable("requests", { columns: { title: { type: "tex
 
 ```ts
 // model/migrations/002-reason.ts: a request says why; every one asked before was a holiday
-import type { PoolClient } from "pg";
+import type { PoolClient } from "@blueshed/delta/postgres";
 import { addColumn } from "@blueshed/delta/migrations";
 
 export const changes = [addColumn("requests", "reason", { type: "text", nullable: true })];

@@ -7,7 +7,7 @@
  * has handed out (#71).
  */
 import { describe, test, expect, beforeAll, afterAll, beforeEach, afterEach } from "bun:test";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import {
   applySql, generateSql, defineSchema, defineDoc,
   createDocListener, docTypeFromDef,

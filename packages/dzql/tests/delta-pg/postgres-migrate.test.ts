@@ -5,10 +5,10 @@
  * in tests/migrate.test.ts.
  */
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import type { Pool, PoolClient } from "pg";
+import type { Pool, PoolClient } from "@blueshed/delta/postgres";
 import { migrate, type Migration } from "../../src/postgres";
 import { setLogLevel } from "@blueshed/delta/logger";
-import { newPool } from "./setup";
+import { applyFramework, newPool } from "./setup";
 
 setLogLevel("silent");
 
@@ -20,6 +20,9 @@ beforeAll(async () => {
   one = await newPool();
   two = await newPool();
   await clean(one);
+  // Exercise first-time fence creation under the same lock as migration history.
+  await applyFramework(one);
+  await one.query("DROP TABLE IF EXISTS _delta_fences");
   await one.query("CREATE TABLE migrate_runs (id TEXT NOT NULL)");   // an app table: the database is not new
 });
 afterAll(async () => {

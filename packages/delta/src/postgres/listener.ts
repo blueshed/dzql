@@ -15,7 +15,7 @@
 import type { WsServer } from "@blueshed/delta/backend";
 import { trackSubscribe, trackUnsubscribe, onClientDrop } from "@blueshed/delta/backend";
 import { createLogger } from "@blueshed/delta/logger";
-import type { Pool, PoolClient } from "pg";
+import type { Pool, PoolClient } from "./pool";
 import { callAs, docTypes, OWNER, showAnswer } from "./registry";
 import { refusedBy, shapedBy, showDoc, showOps, type DocDef, type Schema } from "@blueshed/delta/backend";
 import { resolveScope } from "@blueshed/delta/backend";
@@ -380,7 +380,8 @@ export async function createDocListener<I = unknown>(
 
   // Single LISTEN connection with auto-reconnect, on the app's own channel
   const channel = await channelOf(pool, opts?.namespace);
-  let listener: PoolClient = await pool.connect();
+  const connectListener = () => pool.connectListener?.() ?? pool.connect();
+  let listener: PoolClient = await connectListener();
   let destroyed = false;
   let reconnecting = false;
 
@@ -389,20 +390,23 @@ export async function createDocListener<I = unknown>(
   // Detach our handlers before releasing a connection — released connections
   // are recycled by the pool, and a stale listener would fire against this
   // closure's state (and spuriously trigger reconnect) on a future checkout.
-  function detachListener(client: any) {
-    try { client.removeListener?.("notification", heard); } catch {}
+  function detachListener(client: PoolClient) {
+    client.removeListener?.("notification", heard);
+    client.removeListener?.("resubscribe", resyncTracked);
     if (errorHandler) {
       try { client.removeListener?.("error", errorHandler); } catch {}
     }
   }
 
-  /** LISTEN on `client`, and keep this holder's lock on it. */
-  async function setupListener(client: any): Promise<void> {
+  /** Subscribe via Bun and keep the holder lock on the reserved session. */
+  async function setupListener(client: PoolClient): Promise<void> {
     await client.query(`LISTEN "${channel.replace(/"/g, '""')}"`);
     client.on("notification", heard);
+    client.on("resubscribe", resyncTracked);
     errorHandler = (err: Error) => {
+      if (destroyed) return;
       log.error(`listener error: ${err.message}`);
-      if (!destroyed) reconnect();
+      void reconnect();
     };
     client.on("error", errorHandler);
     holder = (await client.query("SELECT _delta_holder_start($1) AS holder", [holder])).rows[0].holder;
@@ -423,7 +427,9 @@ export async function createDocListener<I = unknown>(
       for (let attempt = 1; !destroyed; attempt++) {
         try {
           await delay(Math.min(attempt * 1000, 10000));
-          listener = await pool.connect();
+          if (destroyed) return;
+          listener = await connectListener();
+          if (destroyed) { listener.release(); return; }
           await setupListener(listener);
           log.info("listener reconnected");
           await keepHolds();
@@ -432,6 +438,8 @@ export async function createDocListener<I = unknown>(
           await resyncTracked();
           return;
         } catch (err) {
+          detachListener(listener);
+          listener.release();
           log.error(`reconnect attempt ${attempt} failed: ${errMsg(err)}`);
         }
       }

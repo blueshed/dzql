@@ -1,8 +1,8 @@
 ---
 name: delta-doc
 metadata:
-  version: 1.3.0
-description: "Use in a project that uses @blueshed/delta (it is in package.json): documents, their three op verbs, storage in a JSON file or SQLite (Postgres: dzql), migrations, sign-in by link, who may open what, the ledger and undo, createLocal(), and the wire a client speaks."
+  version: 1.4.0
+description: "Use in a project that uses @blueshed/delta (it is in package.json): documents, their three op verbs, storage in a JSON file, SQLite or Postgres, migrations, sign-in by link, who may open what, the ledger and undo, createLocal(), and the wire a client speaks."
 ---
 
 # delta-doc
@@ -10,7 +10,7 @@ description: "Use in a project that uses @blueshed/delta (it is in package.json)
 **A document is what someone needs in front of them to act.** To place an order: the catalogue
 and your order, two documents over shared rows. Open one and you are subscribed; change it with
 `add`, `replace` or `remove` on a JSON Pointer path, and everyone holding it sees it. What grows
-is where they are kept (a JSON file, SQLite, Postgres on dzql); the client stays the same.
+is where they are kept (a JSON file, SQLite, Postgres); the client stays the same.
 
 **The shape**: an app is routes and resources on both sides of the socket, joined by documents:
 delta's `serve` serves the server's, railroad's `routes()` draw the client's. Think in documents;
@@ -27,7 +27,7 @@ the tables follow.
 5. **Test it**: a test of the documents, two people on a real server (`reference/recipe.md`,
    *Its test*). Done is `bun test` passing.
 6. **Grow when a story needs it**: `{ ledger: true }` for undo, `auth` and `owns` for who sees
-   what, a migration per change to the tables, dzql when servers share the data.
+   what, a migration per change to the tables, Postgres when servers share the data.
 
 ## Invariants
 

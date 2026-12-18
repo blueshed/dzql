@@ -10,7 +10,7 @@
  * after, every field of the row (it cannot know what was). Outside a write it does nothing.
  */
 import { afterAll, beforeAll, beforeEach, expect, test } from "bun:test";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import { setLogLevel } from "@blueshed/delta/logger";
 import { applyFramework, applySql, defineDoc, defineSchema, generateSql } from "../../src/postgres";
 import { sharedPglite } from "../helpers/pglite";

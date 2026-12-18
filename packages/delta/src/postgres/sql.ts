@@ -1,6 +1,6 @@
 /** SQL helpers for codegen.ts (the schema's DDL) and carry.ts (export and import). */
 import { q } from "@blueshed/delta/backend";
-import type { Pool, PoolClient } from "pg";
+import type { Pool, PoolClient } from "./pool";
 import type { ColumnDef, Schema } from "./schema";
 
 /**

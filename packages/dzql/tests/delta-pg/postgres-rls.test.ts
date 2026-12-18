@@ -14,7 +14,7 @@
  * These are the two round-1 repros (`rls-broadcast.ts`, `rls-ownname.ts`).
  */
 import { describe, test, expect, beforeAll, afterAll, beforeEach, afterEach } from "bun:test";
-import { Pool } from "pg";
+import { Pool } from "@blueshed/delta/postgres";
 import {
   applySql, generateSql, defineSchema, defineDoc, defineCustomDoc, withAppAuth,
   createDocListener, docTypeFromDef, type DocType,

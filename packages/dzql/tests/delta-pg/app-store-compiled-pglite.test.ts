@@ -12,7 +12,7 @@ import { tmpdir } from "node:os";
 import { setLogLevel } from "@blueshed/delta/logger";
 import { createTable } from "@blueshed/delta/migrations";
 import { applyFramework, defineDoc, defineSchema, generateSql, openStore } from "../../src/postgres";
-import { applyCompiled } from "../../src/postgres/bootstrap";
+import { applyCompiled } from "@blueshed/delta/postgres";
 import { openPglite } from "../../src/postgres/pglite";
 
 setLogLevel("silent");

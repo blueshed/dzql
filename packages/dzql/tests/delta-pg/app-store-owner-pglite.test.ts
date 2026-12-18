@@ -7,7 +7,7 @@
  * NOBYPASSRLS), where a person is held and the server is not.
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import { PGlite } from "@electric-sql/pglite";
 import type { DeltaAuth } from "@blueshed/delta/auth";
 import { createLocal } from "@blueshed/delta/local";

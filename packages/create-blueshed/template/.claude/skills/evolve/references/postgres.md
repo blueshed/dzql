@@ -1,10 +1,9 @@
 # Store in Postgres
 
-When servers share the data, or people should see only their own. That step is **dzql**, delta's Postgres (the app has it already, for its stories; the database packages are added here): the schema, documents, history of migrations, page and tests carry over from [sqlite.md](sqlite.md). The step takes **every document the app has**, the message too: one left in its file would be one server's, and a save at one would never reach the other. The documents are kept in one store, `src/store.ts` (dzql's `openStore`), each resource's registered on it; the server opens it as it starts. A Postgres server when `DATABASE_URL` names one (what you deploy); else PGlite, Postgres in this process, keeps it in the data folder, for development and tests (never deployed: under `NODE_ENV=production`, `bun run start`'s, `openStore` refuses PGlite unless `DZQL_PGLITE_IN_PRODUCTION=1` says it is meant).
+When servers share the data, or people should see only their own. Use Delta with Bun.SQL: the schema, documents, history of migrations, page and tests carry over from [sqlite.md](sqlite.md). The step takes **every document the app has**, the message too: one left in its file would be one server's, and a save at one would never reach the other. The documents are kept in one store, `src/store.ts` (Delta's `openStore`), each resource's registered on it; the server opens it as it starts. A Postgres server when `DATABASE_URL` names one (what you deploy); else PGlite, Postgres in this process, keeps it in the data folder, for development and tests (never deployed: under `NODE_ENV=production`, `bun run start`'s, `openStore` refuses PGlite unless `DZQL_PGLITE_IN_PRODUCTION=1` says it is meant).
 
 ```sh
-bun add pg @electric-sql/pglite
-bun add -d @types/pg
+bun add @blueshed/delta@^1.4.0 @electric-sql/pglite
 ```
 
 The definitions are as they were; the imports change, and the store takes the place of `orderDocs` and `messageDoc`:
@@ -12,7 +11,7 @@ The definitions are as they were; the imports change, and the store takes the pl
 ```ts
 // src/resources/order/order-api.ts
 /** Order: the catalogue, each order and the kitchen, kept by Postgres (../../store.ts). */
-import { defineDoc, defineSchema } from "dzql/postgres";
+import { defineDoc, defineSchema } from "@blueshed/delta/postgres";
 
 export type Item = { id: number; name: string; price: number };
 export type Line = { id: number; item: number };
@@ -41,7 +40,7 @@ export const catalogue = { tables: { items: [{ id: 1, name: "Tea", price: 2.5 },
 ```ts
 // src/resources/message/message-api.ts
 /** Message — a shared document, kept by Postgres beside the order (../../store.ts): its definitions as they were on the JSON file, the import changed. */
-import { defineDoc, defineSchema } from "dzql/postgres";
+import { defineDoc, defineSchema } from "@blueshed/delta/postgres";
 
 export type Message = { id: number; text: string };
 /** What `message:1` holds: its one row. */
@@ -68,7 +67,7 @@ import { existsSync } from "node:fs";
 import type { WsServer } from "@blueshed/delta/server";
 import { exportTables as jsonRows, type Snapshot } from "@blueshed/delta/json";
 import { exportTables as sqliteRows } from "@blueshed/delta/sqlite";
-import { importTables, openStore, type Schema } from "dzql/postgres";
+import { importTables, openStore, type Schema } from "@blueshed/delta/postgres";
 import * as message from "./resources/message/message-api";
 import * as order from "./resources/order/order-api";
 import { migrations } from "./resources/order/migrations";
@@ -234,7 +233,7 @@ test(`${stories.stories.moved.name} -- from SQLite to Postgres: order 1, a cake;
 
 Working: `tests/evolve.ts` makes a new app from this template, applies this page (after two-documents.md and sqlite.md) and runs its type check and tests (`bun run test:evolve`).
 
-- `@types/pg` is for the typecheck only: dzql ships TypeScript source that names `pg`'s types.
+- Bun.SQL connects directly to PostgreSQL.
 - One process owns the folder: `startServer` runs the close pushed onto `closing` when it stops (and before `bun --hot` starts again).
 - Unclosed, Postgres recovers the folder as after a crash and skips the 32 ids it set aside: the second line is 34, not 2.
 - Each server's store serves its documents on its own socket: two servers in one process each answer for theirs.
@@ -247,7 +246,7 @@ Working: `tests/evolve.ts` makes a new app from this template, applies this page
 - **The links and sessions move by the link store's own calls**, since `importTables` carries the documents' rows and they are no document's. In `prepare`, on a new database, beside the rows: `const links = await postgresLinkStore(pool)`, then each session still standing, `for (const s of sqlite.query("SELECT hash, person, expires FROM _auth_sessions WHERE expires > ?").all(now)) await links.addSession(s.hash, s)`, and each link not yet used (`used IS NULL AND expires > ?`) by `links.addLink(l.hash, l)`. A used or run-out one stays behind; nobody is signed out by the move. Never an `INSERT` of your own into dzql's tables.
 - **Who may open what is a path in the document**, `owns` in its `defineDoc`: a member's own orders, `member:` rooted at their membership, `owns: "@person"`; a team's, for its members, `team:` rooted at the team, `owns: "@id->members[teams_id=$].person"`; the kitchen, every order, for the cooks, a list whose path starts at a table: `owns: "staff[cook=true].person"`. A function on the name is for what no path can say, and a path almost always can: delta-doc's `reference/ownership.md` has each shape and the grammar. SQLite and Postgres answer a path alike, and a write that would take a row out of the writer's reach is refused, 403.
 - **A custom document goes beside its resource's own**: `store.register(docs, { custom: [summary] })` (`defineCustomDoc`, delta-doc's `reference/custom-docs.md`); with `auth` it says `owns` or `shared` too.
-- **What the server reads past the paths, it reads as the tables' owner**: `asOwner(store.pool, (db) => db.query(...))` from `dzql/postgres`. That is who is signed in (the sign-in's `personOf`) and the rows a custom document works out (its `recompute` is given the pool), never what is sent to someone as it is read. Never raise dzql's settings by hand.
+- **What the server reads past the paths, it reads as the tables' owner**: `asOwner(store.pool, (db) => db.query(...))` from `@blueshed/delta/postgres`. That is who is signed in (the sign-in's `personOf`) and the rows a custom document works out (its `recompute` is given the pool), never what is sent to someone as it is read. Never raise dzql's settings by hand.
 - **What the server writes, it writes through the documents**: `store.owner`, the server itself, for a command, a job or a route that writes for no one signed in (the first person in, a price list kept by a script): `await store.owner.call("delta", { doc: "catalogue:", cursor: "prices", ops: [{ op: "replace", path: "/items/2/price", value: 3.5 }] })`, and `open` to read. The write is the document's, as a page's is: its `accept` asked, on the ledger by no one along the cursor it names (an `undo` on it takes it back), and told to every page holding the document. With sign-in it passes no gate, every document is its own, and it reads and writes as the tables' owner. In a process of its own, a command opens the store (`appStore(createWs())`, `open`, `close`) and the servers hear its write from Postgres; on PGlite one process owns the folder, so there it runs in the server's. Never `delta_apply` called by hand: no document's rule asks it, and no ledger keeps it.
 - **Two servers may open one new database at once**: the store takes its own turn as it opens (the migrations, the documents compiled, `prepare`), so the second waits, then finds the tables made and the rows imported. No lock of your own around `open`.
 - **Rows hang under what decides who sees them.** A document holds what its parent chain reaches, so for a team to see its members' orders the orders hang under the members (`orders: { parent: "members" }`) and the members under the team (`members: { parent: "teams", columns: { person: "integer" } }`): `team:` roots at the team and includes both. An order that only names its team in a column is out of the team document's reach, and a custom document written to gather it is the sign it hangs in the wrong place. Row-level security and the rest: dzql's Postgres docs (https://github.com/blueshed/dzql/tree/main/docs/postgres).

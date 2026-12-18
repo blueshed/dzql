@@ -7,7 +7,7 @@
  * told, so the fan-out can't reintroduce the leak the SQLite backend once hit.
  */
 import { describe, test, beforeAll, beforeEach, afterAll, afterEach } from "bun:test";
-import { Pool } from "pg";
+import { Pool } from "@blueshed/delta/postgres";
 import {
   createDocListener,
   defineDoc,

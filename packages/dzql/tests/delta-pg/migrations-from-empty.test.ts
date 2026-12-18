@@ -5,10 +5,10 @@
  * delta's scaffolding in step (renameColumn, dropColumn, renameTable).
  */
 import { afterAll } from "bun:test";
-import { Pool } from "pg";
+import { Pool } from "@blueshed/delta/postgres";
 import { migrationCases } from "@blueshed/delta/testing";
-import { migrate } from "../../src/postgres/migrate";
-import { tableSql } from "../../src/postgres/codegen";
+import { migrate } from "@blueshed/delta/postgres";
+import { tableSql } from "../../../delta/src/postgres/codegen";
 import { openPglite } from "../../src/postgres/pglite";
 import { newPool, PG_URL } from "./setup";
 

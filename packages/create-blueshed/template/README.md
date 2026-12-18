@@ -10,7 +10,7 @@ It is the light way in, for prototyping. For performance (pages drawn on the ser
 compiled to Postgres), start with `bun create dzql` instead. Both draw the same page, a bento box
 in a plain look, so a prototype keeps its look as it grows.
 
-Requires Bun 1.4.3 or later.
+Requires Bun 1.4.5 or later.
 
 ```sh
 bun create blueshed myapp

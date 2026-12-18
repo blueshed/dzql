@@ -8,7 +8,7 @@
  * In this process (PGlite), which holds such a role to the policies as a server does.
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from "bun:test";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import { PGlite } from "@electric-sql/pglite";
 import { createLocal } from "@blueshed/delta/local";
 import { setLogLevel } from "@blueshed/delta/logger";
@@ -16,9 +16,9 @@ import { defineDoc, defineSchema, q } from "@blueshed/delta/backend";
 import { permissionAuth, permissionDocs, permissionSchema, permissionSeed, type Person } from "@blueshed/delta/testing";
 import { applyFramework, applySql, createDocListener, docTypeFromDef, exportTables, generateSql, importTables, migrationStatus } from "../../src/postgres";
 import { pglitePool } from "../../src/postgres/pglite";
-import { openFunction } from "../../src/compile/opens";
-import { inScopeFunction } from "../../src/compile/scope";
-import { ownsFunction } from "../../src/compile/owns";
+import { openFunction } from "../../../delta/src/compile/opens";
+import { inScopeFunction } from "../../../delta/src/compile/scope";
+import { ownsFunction } from "../../../delta/src/compile/owns";
 import { pgliteAs, quietOn } from "../helpers/pglite";
 
 setLogLevel("silent");

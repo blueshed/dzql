@@ -31,7 +31,7 @@ holds this row? A document's path is followed from the row's own values where th
 root, from the root row it hangs from where it is included, and from any of its root rows where
 the table hangs from none. The table gets RLS enabled and **forced**, and one policy, `dzql_owns`:
 a row is read where that answers yes (`USING`), and written where it still does (`WITH CHECK`,
-so a row is never handed away here either: SQLSTATE 42501, a 403). `packages/dzql/src/compile/policies.ts`.
+so a row is never handed away here either: SQLSTATE 42501, a 403). `packages/delta/src/compile/policies.ts`.
 
 - A table some document holds with no path (none, a function, `shared: true`), or that no
   document holds, says nothing a policy can: it is left as the app set it (below, by hand). One

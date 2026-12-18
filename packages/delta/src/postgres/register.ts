@@ -8,7 +8,7 @@
  * `ws`. The framework goes first (`applyFramework`), and the tables with the app's migrations;
  * `openStore` does all of it.
  */
-import type { Pool } from "pg";
+import type { Pool } from "./pool";
 import type { DeltaAuth } from "@blueshed/delta/auth";
 import { authless, ownerless } from "@blueshed/delta/auth";
 import type { DocDef, Schema, WsServer } from "@blueshed/delta/backend";

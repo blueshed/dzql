@@ -6,6 +6,10 @@ what is open across them. Newest first.
 
 ## [Unreleased]
 
+### Bun 1.4.5 and PostgreSQL
+
+- Delta now owns the Postgres backend. The workspace and both templates use Bun 1.4.5. DZQL and create-dzql use Delta ^1.4.0.
+
 ### Bun 1.4.4 (22 October)
 
 - The root's `packageManager` (CI's Bun) and each template's are `bun@1.4.4`; every `engines.bun`

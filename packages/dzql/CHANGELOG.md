@@ -23,8 +23,16 @@ How dzql got here. Newest first. Versions are those of the `dzql` package on npm
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-18
+
 ### Breaking
 
+- create-dzql and its template use dzql ^0.15.0 and Delta ^1.4.0. The starter and its Dockerfile use Bun 1.4.5.
+
+- **Delta now supplies the PostgreSQL implementation.** Existing `dzql/postgres`, `dzql/pglite`,
+  `dzql/auth-link` and `dzql/auth-jwt` imports still work. Install `@blueshed/delta@^1.4.0` and
+  Bun 1.4.5 or later. Apps creating a pool directly should import `Pool` and `PoolClient` from
+  `@blueshed/delta/postgres` and check their options against Delta's `PoolConfig`.
 - **The wire is 5: a page the server could not draw is told so** (22 October, the production review,
   #108, #90). A drawing that throws is logged as before, and its page is sent `{type: "failed"}`: the
   client says "This page could not be drawn just now." in its status region until the next drawing,

@@ -122,9 +122,9 @@ SQLite, and `exportTables` / `importTables` carry the rows across.
 
 - **`dzql/modelling`**: the stories, the model's checks, and what it makes.
 - **`dzql/rendering`**: pages the server draws from the documents they read.
-- **`dzql/postgres`**, **`dzql/pglite`**: the same documents compiled to Postgres. Its database
-  packages are optional: `bun add pg` for a server, `@electric-sql/pglite` for `dzql/pglite`, `jose`
-  for `dzql/auth-jwt`.
+- **`dzql/postgres`**, **`dzql/pglite`**: re-export Delta's Postgres and PGlite backends.
+  Bun.SQL connects to a server directly. Install `@electric-sql/pglite` for in-process Postgres
+  or `jose` for `dzql/auth-jwt`.
 
 Documents and their storage are [@blueshed/delta](https://github.com/blueshed/dzql/tree/main/packages/delta)'s.
 How an app is made, from stories to storage: [bluetools](https://github.com/blueshed/dzql#how-an-app-is-made).

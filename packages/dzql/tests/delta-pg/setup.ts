@@ -1,5 +1,5 @@
 /**
- * Test setup helpers for delta's Postgres tests, as dzql runs them -- a pg Pool
+ * Test setup helpers for delta's Postgres tests, as dzql runs them -- a Bun.SQL pool
  * against the suite's database (DATABASE_URL: compose.yml's, or CI's service), apply framework SQL files, and clean up between cases. The helpers
  * that need no Postgres (mockClient, sendAndAwait, waitFor) are the package's
  * own `@blueshed/delta/testing` (src/testing.ts).
@@ -7,7 +7,7 @@
  * The compose service listens on localhost:5433 (so it won't fight with any
  * local Postgres on :5432). Another is DATABASE_URL, as an app names its own.
  */
-import { Pool } from "pg";
+import { Pool } from "@blueshed/delta/postgres";
 import type { DocDef, Schema } from "@blueshed/delta/backend";
 import { applyFramework as applyFrameworkFromPkg, applySql, defineDoc, defineSchema, generateSql } from "../../src/postgres";
 import { applyAuthJwtSchema } from "../../src/postgres/auth-jwt";

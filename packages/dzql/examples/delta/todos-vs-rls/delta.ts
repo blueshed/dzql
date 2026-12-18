@@ -21,7 +21,7 @@
  * which rows. And every write goes through `delta_apply`, so it is versioned
  * and heard: a raw INSERT would change the table and tell no one.
  */
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import {
   createDocListener, defineCustomDoc, docTypeFromDef, withAppAuth,
 } from "../../../src/postgres";

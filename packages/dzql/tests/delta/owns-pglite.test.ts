@@ -3,7 +3,7 @@
  * (src/cases/owns.ts) asked of Postgres in process (PGlite).
  */
 import { afterAll, afterEach, beforeAll, describe, expect, test } from "bun:test";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import {
   applyFramework, applySql, createDocListener, docTypeFromDef, generateSql, importTables, type CustomDocDef,
 } from "../../src/postgres";

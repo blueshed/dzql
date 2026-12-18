@@ -8,13 +8,13 @@
 import { afterAll, beforeAll, describe, expect, spyOn, test } from "bun:test";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import { setLogLevel } from "@blueshed/delta/logger";
 import { createTable } from "@blueshed/delta/migrations";
 import { createWs } from "@blueshed/delta/server";
 import { mockClient, sendAndAwait } from "@blueshed/delta/testing";
 import { applyFramework, createDocListener, defineCustomDoc, defineDoc, defineSchema, docTypeFromDef, generateSql, applySql, openStore } from "../../src/postgres";
-import { SERVER_FAILED } from "../../src/postgres/listener";
+import { SERVER_FAILED } from "../../../delta/src/postgres/listener";
 import { openPglite } from "../../src/postgres/pglite";
 
 setLogLevel("silent");

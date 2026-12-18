@@ -18,7 +18,7 @@
  *
  * The `DeltaAuth` contract is delta's: `@blueshed/delta/auth`.
  */
-import type { Pool, PoolClient } from "pg";
+import type { Pool, PoolClient } from "./pool";
 
 /**
  * Run `fn` inside a transaction with `SET LOCAL app.user_id = <sqlArg>`. All

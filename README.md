@@ -22,7 +22,7 @@ statement of how an app is made; each package's README says only its own part.
 
 It is one path, not a choice made once: a prototype grows into performance. The documents are
 delta's all along, so they carry over unchanged, and the `evolve` skill takes a paintbrush app's
-storage from a JSON file to SQLite to Postgres compiled by dzql, then its page to the server
+storage from a JSON file to SQLite to Postgres compiled by delta, then its page to the server
 ([thin-client.md](packages/create-blueshed/template/.claude/skills/evolve/references/thin-client.md)):
 the page keeps its look, and the code that draws and tests it is rewritten.
 
@@ -70,8 +70,8 @@ the page keeps its look, and the code that draws and tests it is rewritten.
 | Package | npm | What it is |
 |---|---|---|
 | [`packages/railroad`](packages/railroad) | `@blueshed/railroad` | Signals, JSX and routes for Bun's fullstack runtime; `/webview`, a page in a real browser for tests |
-| [`packages/delta`](packages/delta) | `@blueshed/delta` | Documents: open one and you're subscribed. JSON file and SQLite, the wire, the client, and the one server (`/serve`) |
-| [`packages/dzql`](packages/dzql) | `dzql` | Stories to documents to pages: `dzql/modelling`, `dzql/rendering`, and the compiled Postgres step |
+| [`packages/delta`](packages/delta) | `@blueshed/delta` | Documents: open one and you're subscribed. JSON files, SQLite, compiled Postgres, the wire, the client, and the one server (`/serve`) |
+| [`packages/dzql`](packages/dzql) | `dzql` | Stories to documents to pages: `dzql/modelling`, `dzql/rendering`, and CLI commands for Delta |
 | [`packages/create-blueshed`](packages/create-blueshed) | `create-blueshed` | `bun create blueshed my-app`: a paintbrush app, for prototyping; `template/` is paintbrush, the starting website (routes and resources, a railroad page, delta documents) |
 | [`packages/create-dzql`](packages/create-dzql) | `create-dzql` | `bun create dzql my-app`: the thin client, for performance; `template/` is the starter |
 

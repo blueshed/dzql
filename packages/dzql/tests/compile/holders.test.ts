@@ -13,13 +13,13 @@
  * hand beside compiled ones, which this once held equal too, retired with it.
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import { createLocal } from "@blueshed/delta/local";
 import { setLogLevel } from "@blueshed/delta/logger";
 import { pathDocs, pathPublicDocs, pathSchema, pathSeed } from "@blueshed/delta/testing";
 import { applyFramework, applySql, createDocListener, docTypeFromDef, generateSql, importTables } from "../../src/postgres";
 import { sharedPglite } from "../helpers/pglite";
-import { compileHolders } from "../../src/compile/holders";
+import { compileHolders } from "../../../delta/src/compile/holders";
 
 setLogLevel("silent");
 

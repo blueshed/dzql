@@ -7,10 +7,11 @@
  * schema of its own.
  */
 import { afterAll, beforeAll, describe, expect, spyOn, test } from "bun:test";
-import { Pool } from "pg";
+import { waitFor } from "@blueshed/delta/testing";
+import { Pool } from "@blueshed/delta/postgres";
 import { setLogLevel } from "@blueshed/delta/logger";
 import { defineDoc, defineSchema, openStore } from "../../src/postgres";
-import { pruneInTurn } from "../../src/postgres/app-store";
+import { pruneInTurn } from "../../../delta/src/postgres/app-store";
 import { PG_URL } from "./setup";
 
 setLogLevel("silent");
@@ -50,18 +51,53 @@ async function said(level: "warn" | "error", fn: (sofar: () => string) => Promis
 }
 
 describe("the pool", () => {
+  test("Bun resubscribes after only the notification connection drops, preserving the holder session", async () => {
+    const pool = new Pool({ connectionString: PG_URL, application_name: "delta_resubscribe" });
+    const client = await pool.connectListener();
+    const messages: string[] = [];
+    let resumed = false;
+    try {
+      const pid = async () => (await client.query("SELECT pg_backend_pid() AS pid")).rows[0].pid;
+      const holder = await pid();
+      client.on("notification", msg => messages.push(msg.payload));
+      client.on("resubscribe", () => { resumed = true; });
+      await client.query('LISTEN "delta:reconnect"');
+      const killed = await admin.query(
+        "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE application_name = 'delta_resubscribe' AND pid <> $1",
+        [holder],
+      );
+      expect(killed.rowCount).toBe(1);
+      await waitFor(() => resumed, { timeout: 5000 });
+      expect(await pid()).toBe(holder);
+      await admin.query("SELECT pg_notify('delta:reconnect', 'back')");
+      await waitFor(() => messages.length > 0);
+      expect(messages).toEqual(["back"]);
+    } finally {
+      client.release();
+      await pool.end();
+    }
+  }, 10000);
+
+  test("binds JSON patches as arrays and returns SQLSTATE for a failed write", async () => {
+    const patch = [{ op: "add", path: "/items/-", value: { text: "Ada's" } }];
+    const result = await admin.query("SELECT $1::jsonb AS patch", [JSON.stringify(patch)]);
+    expect(result.rows[0].patch).toEqual(patch);
+    await expect(admin.query("SELECT 1/0")).rejects.toMatchObject({ code: "22012" });
+  });
+
   test("opened with the app's PoolConfig beside the URL; an idle connection the server ends is logged, and the store goes on", async () => {
     const store = openStore({ schema, database: PG_URL, namespace: schemas[0], pool: { max: 3, application_name: "dzql_pool_config" } });
     store.register([notes]);
     await store.open();
     try {
-      expect((store.pool as any).options.max).toBe(3);
-      await Promise.all([1, 2, 3].map(() => store.pool.query("SELECT pg_sleep(0.05)"))); // idle connections, kept
+      expect(store.pool.options.max).toBe(3);
+      const sessions = await Promise.all([1, 2, 3].map(() => store.pool.query("SELECT pg_backend_pid() AS pid, pg_sleep(0.05)")));
+      const pids = sessions.map(s => s.rows[0].pid);
+      expect(new Set(pids).size).toBe(3);
       const log = await said("error", async (sofar) => {
-        await admin.query("SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE application_name = 'dzql_pool_config' AND state = 'idle'");
-        // until each idle connection ended has failed, and the pool has let it go
-        const gone = () => sofar().includes("an idle connection failed") && (store.pool as any).idleCount === 0;
-        for (const end = Date.now() + 5000; Date.now() < end && !gone();) await new Promise((r) => setImmediate(r));
+        const killed = await admin.query("SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE application_name = 'dzql_pool_config' AND pid IN ($1, $2, $3)", pids);
+        expect(killed.rowCount).toBe(3);
+        await waitFor(() => sofar().match(/an idle connection failed/g)?.length === 3, { timeout: 5000 });
       });
       expect(log).toContain("an idle connection failed");
       expect((await store.pool.query("SELECT 1 AS one")).rows).toEqual([{ one: 1 }]); // a new one, made

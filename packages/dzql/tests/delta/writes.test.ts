@@ -4,7 +4,7 @@
  * and on the test database the suite starts (DATABASE_URL), as on CI.
  */
 import { describe } from "bun:test";
-import { Pool } from "pg";
+import { Pool } from "@blueshed/delta/postgres";
 import { createWs } from "@blueshed/delta/server";
 import { setLogLevel } from "@blueshed/delta/logger";
 import { columnTypeCases, rangeScopeCases, mintedNameCases, noOverlapCases, acceptCases, shapeCases, refsCases, cursorCases, serverTimeCases, createRowCases, errorCodeCases, refusalCases, uniqueCases, writeScopeCases, type CaseApp, type CaseBackend } from "@blueshed/delta/testing";

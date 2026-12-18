@@ -16,7 +16,7 @@
  *     documenting that neither writer is told its edit was overwritten.
  */
 import { describe, test, expect, beforeAll, beforeEach, afterAll, afterEach } from "bun:test";
-import { Pool } from "pg";
+import { Pool } from "@blueshed/delta/postgres";
 import {
   createDocListener,
   defineCustomDoc,

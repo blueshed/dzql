@@ -7,7 +7,7 @@
  *
  * DATABASE_URL names the database (the compose one on 5433 by default).
  */
-import { Pool } from "pg";
+import { Pool } from "@blueshed/delta/postgres";
 import {
   applyFramework, applySql, createDocListener, defineCustomDoc, docTypeFromDef, generateSql,
 } from "../../../src/postgres";

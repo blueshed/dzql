@@ -1,6 +1,6 @@
 {
   "name": "create-dzql",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "Create an app on dzql: eta's starter, its stories first, served by delta's one server",
   "license": "MIT",
   "repository": {
@@ -29,10 +29,10 @@
     "test": "bun run test:fast"
   },
   "devDependencies": {
-    "dzql": "^0.14.0",
-    "@blueshed/delta": "^1.3.0"
+    "dzql": "^0.15.0",
+    "@blueshed/delta": "^1.4.0"
   },
   "engines": {
-    "bun": ">=1.4.3"
+    "bun": ">=1.4.5"
   }
 }

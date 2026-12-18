@@ -2,7 +2,7 @@
 name: dzql-app
 description: Use before building an app whose pages dzql's server draws (dzql/rendering) -- the src/ of a project made with `bun create dzql`, an example under examples/<name>/, or an app in a repo of its own -- or adding a document, resource, applet, route or CLI verb to one; and before touching the Resource contract, an app's store.ts, the applet registry or the {doc, ops} wire. reference/ has one short file a piece; SKILL.md says which to read for which step.
 metadata:
-  version: 0.53.0
+  version: 0.15.0
 ---
 
 # Building an app on dzql

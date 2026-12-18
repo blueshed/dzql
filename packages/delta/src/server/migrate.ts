@@ -114,6 +114,8 @@ export interface Store<Tx> {
   record(tx: Tx, id: string, at: string): Promise<void>;
   /** In a transaction: makes the app's ledger entries so far not undoable (the fence): those over its schema's collections (`fenced`), or with no schema, every entry. */
   fence(tx: Tx): Promise<void>;
+  /** Once under the migration lock, before the first pending transaction. */
+  fenceAhead?(): Promise<void>;
   /** In a transaction: makes one change (`./changes.ts`), the tables before it `before` and after it `after`. */
   apply(tx: Tx, change: Change, before: State, after: State): Promise<void>;
   /** In a transaction: the collection's next serial (its table `table`), advanced past every id it holds (`MigrationTools`). */
@@ -220,6 +222,7 @@ export async function runMigrations<Tx>(store: Store<Tx>, migrations: Migration<
     // the tables before each migration: those its predecessors lead to
     const before = new Map<string, State>();
     migrations.reduce((s, m) => (before.set(m.id, s), (m.changes ?? []).reduce(applyChange, s)), {} as State);
+    if (pending.length) await store.fenceAhead?.();
     for (const m of pending) {
       const done = await store.transaction(async (tx) => {
         if (await store.has(tx, m.id)) return false;   // another process ran it

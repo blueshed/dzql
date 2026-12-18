@@ -13,12 +13,12 @@
  * retired (todo #26); its answers stay the measure.
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import { setLogLevel } from "@blueshed/delta/logger";
 import { pathDocs, pathPublicDocs, pathSchema } from "@blueshed/delta/testing";
 import { applyFramework, applySql, generateSql } from "../../src/postgres";
 import { sharedPglite } from "../helpers/pglite";
-import { compileResolve, resolveFunction } from "../../src/compile/resolve";
+import { compileResolve, resolveFunction } from "../../../delta/src/compile/resolve";
 
 setLogLevel("silent");
 

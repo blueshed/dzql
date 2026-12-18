@@ -6,7 +6,7 @@
  * derives from the same paths -- the answers the same.
  */
 import { afterAll, afterEach, beforeAll, describe } from "bun:test";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import { PGlite } from "@electric-sql/pglite";
 import { applyFramework, applySql, createDocListener, docTypeFromDef, generateSql, importTables } from "../../src/postgres";
 import { pglitePool } from "../../src/postgres/pglite";

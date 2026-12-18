@@ -43,7 +43,7 @@
  * the documents then holds nothing (`rls.md`).
  */
 import { existsSync } from "node:fs";
-import type { Pool, PoolConfig } from "pg";
+import { Pool, type PoolConfig } from "./pool";
 import { createLocal, type Caller } from "@blueshed/delta/local";
 import { authless, ownerless, type DeltaAuth } from "@blueshed/delta/auth";
 import { assertOwned, type DocDef, type Migration, type Schema } from "@blueshed/delta/backend";
@@ -96,9 +96,9 @@ export type StoreOptions<I = unknown> = {
   /** Run at each open, once the documents are compiled and before the listener serves them: the tables are there (to seed them), and a guard put on `delta` before now stands in front of the listener. It is given the data folder the store is opened on, where a new database finds the rows the app kept before it. */
   prepare?: (pool: Pool, where: { dataDir?: string }) => void | Promise<void>;
   /**
-   * A server's pool: pg's `PoolConfig` (`max`, `ssl`, `statement_timeout`, ...), opened at the URL, or
+   * A server's pool: Delta's `PoolConfig` (`max`, `ssl`, `statement_timeout`, ...), opened at the URL, or
    * a `Pool` of the app's own, which the store uses as it is (in `namespace`, it must run there) and
-   * never ends. Default: a pool of pg's defaults at the URL. PGlite takes none.
+   * never ends. Default: a Bun.SQL pool at the URL. PGlite takes none.
    */
   pool?: PoolConfig | Pool;
   /** Under NODE_ENV=production the store refuses to start PGlite (no DATABASE_URL, no `database` URL): `true` says it may. Default: `DZQL_PGLITE_IN_PRODUCTION=1` in the environment (a smoke test of a production build), else false. */

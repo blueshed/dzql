@@ -9,7 +9,7 @@
  *                   NOSUPERUSER role; delta stamps the owner and is heard
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import { setLogLevel } from "@blueshed/delta/logger";
 import { newPool, PG_URL } from "./setup";
 import { join } from "node:path";

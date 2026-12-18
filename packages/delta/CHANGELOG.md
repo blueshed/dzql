@@ -7,8 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-18
+
 ### Breaking
 
+- **PostgreSQL runs directly on Bun.SQL.** Import `openStore` from `@blueshed/delta/postgres`
+  and supply a PostgreSQL URL. The package includes the compiler, migrations and SQL functions.
+  Bun 1.4.5 or later is required. PGlite and JWT support remain optional.
 - **`DocDef.scope`'s type widens to `Record<string, string | string[]>`** (22 October, delta #102): a
   column may be given a list of conditions. **To move across**: code reading a document's scope as
   strings reads it through `scopeEntries(def.scope)` (`./backend`), or `Object.values(...).flat()`.

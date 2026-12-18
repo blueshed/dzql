@@ -4,7 +4,7 @@
  * tables made as dzql's start-up makes them (`applyFramework`, then `generateSql`), and an app
  * served over it with the ledger. delta asks the same cases of SQLite.
  */
-import type { Pool, PoolClient } from "pg";
+import type { Pool, PoolClient } from "@blueshed/delta/postgres";
 import type { UpgradeBackend } from "@blueshed/delta/testing";
 import type { DocDef, Schema } from "@blueshed/delta/backend";
 import { createLocal } from "@blueshed/delta/local";

@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { app as chat } from "../../examples/chat/routes";
 import { stories as chatStories } from "../../examples/chat/stories";
 import type { Example } from "../../src/rendering/example";
-import { sameWrite } from "../../src/modelling/by-hand";
+import { Hand, sameWrite } from "../../src/modelling/by-hand";
 import { run, stillOpen } from "../../src/modelling/harness";
 import { createServer } from "../../src/rendering/server";
 import { write } from "../../src/rendering/html";
@@ -41,6 +41,21 @@ const leaveWith = async (wrong: string): Promise<Example> => {
 };
 
 describe("the stories by hand", () => {
+  test("a form with no button uses Enter and reports a lost keyboard on both writes and posts", async () => {
+    const keys: string[] = [];
+    // A browser that loses its tab between planning the form and sending it.
+    const hand: Hand = Object.assign(Object.create(Hand.prototype), {
+      strays: [], sent: 0,
+      view: {
+        evaluate: async (code: string) => code === "window.__sent" ? [] : { how: "submit", fields: [] },
+        press: async (key: string) => { keys.push(key); throw new Error("tab closed"); },
+      },
+    });
+    expect(await hand.press(say.doc, say.ops)).toEqual({ failure: "tab closed" });
+    expect(await hand.post({ path: "/login", form: {} })).toEqual({ failure: "tab closed" });
+    expect(keys).toEqual(["Enter", "Enter"]);
+  });
+
   test("a story a person can do passes by hand too: a form typed into and sent, a button pressed, a way pressed to where it is done", async () => {
     const report = await run(chat, chatStories, undefined, { byHand: true });
     expect(report.outcomes.map((o) => o.name)).toEqual(toldOf(chatStories).map((s) => s.name));

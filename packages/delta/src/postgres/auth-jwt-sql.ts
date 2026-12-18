@@ -3,10 +3,10 @@
  *
  * These are split out of `auth-jwt.ts` so `dzql init` (which only needs the
  * file path) can run in projects that haven't installed jose.
- * Consumers of the `dzql/auth-jwt` subpath still get these via
+ * Consumers of the `@blueshed/delta/auth-jwt` subpath still get these via
  * re-export from `auth-jwt.ts`.
  */
-import type { Pool } from "pg";
+import type { Pool } from "./pool";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 

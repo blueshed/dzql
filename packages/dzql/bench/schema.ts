@@ -10,7 +10,7 @@
  * with FORCE ROW LEVEL SECURITY, and timed so the bench measured nothing
  * about it (todo #25). Set-up runs as the admin the URL names.
  */
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import { defineSchema, defineDoc, generateSql } from "../src/postgres";
 
 export const BENCH_USER_ID = 1;

@@ -8,13 +8,13 @@
  * whole (a sequential scan, or every row by its key, filtered).
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import { setLogLevel } from "@blueshed/delta/logger";
 import { defineDoc, defineSchema } from "@blueshed/delta/backend";
 import { cinemaApp, pathDocs, pathPublicDocs, pathSchema, permissionDocs, permissionSchema } from "@blueshed/delta/testing";
 import { applyFramework, applySql, generateSql } from "../../src/postgres";
 import { sharedPglite } from "../helpers/pglite";
-import { compileIndexes, lookupColumns } from "../../src/compile/indexes";
+import { compileIndexes, lookupColumns } from "../../../delta/src/compile/indexes";
 
 setLogLevel("silent");
 

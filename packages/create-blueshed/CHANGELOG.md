@@ -13,6 +13,8 @@ section up.
 
 ## [Unreleased]
 
+- The template uses dzql ^0.15.0 and Bun 1.4.5 for Delta’s native Postgres backend.
+
 ### Breaking
 
 - **The app moves to railroad's `when()`, which hands its branch the value as a keyed row is**

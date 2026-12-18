@@ -8,7 +8,7 @@
  *   BENCH_ITERATIONS=5000 bun run bench/run.ts
  *   DATABASE_URL=postgres://... bun run bench/run.ts
  */
-import { Pool } from "pg";
+import { Pool } from "@blueshed/delta/postgres";
 import { applyFramework } from "../src/postgres";
 import type { Adapter, Stats } from "./adapter";
 import { fmtMs } from "./adapter";

@@ -5,7 +5,7 @@
  */
 import { expect, test } from "bun:test";
 import { bookedApp, pathSchema } from "@blueshed/delta/testing";
-import { compileOverlaps, exclusionName } from "../../src/compile/overlaps";
+import { compileOverlaps, exclusionName } from "../../../delta/src/compile/overlaps";
 
 test("the text is the same for the same definitions, and pinned", () => {
   const text = compileOverlaps(bookedApp.schema);

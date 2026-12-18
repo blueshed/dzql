@@ -79,7 +79,7 @@ describe("the client's coverage", () => {
   test("a builder runs one test file, and is not failed for lines only the others' pages run: only a whole run is judged, a parallel run's files together", () => {
     const tests = testFiles();
     expect(tests).toContain(Bun.fileURLToPath(import.meta.url));
-    expect(tests.some((f) => f.includes("/node_modules/") || f.endsWith(".test.entry.ts"))).toBe(false);
+    expect(tests.some((f) => f.includes("/node_modules/") || f.includes("/evals/fixtures/") || f.endsWith(".test.entry.ts"))).toBe(false);
     const [one, other] = [`${dirname(dirname(import.meta.dir))}/src/a.test.ts`, `${dirname(dirname(import.meta.dir))}/src/b.test.ts`];
     const morph = `${root}/src/rendering/client/morph.ts`;
     const ran = (r: boolean): Ran => new Map([[morph, new Map([[1, true], [2, r]])]]);

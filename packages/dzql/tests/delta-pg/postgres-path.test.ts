@@ -11,7 +11,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Database } from "bun:sqlite";
-import { Pool } from "pg";
+import { Pool } from "@blueshed/delta/postgres";
 import {
   applySql, createDocListener, docTypeFromDef, exportTables, generateSql, importTables,
 } from "../../src/postgres";

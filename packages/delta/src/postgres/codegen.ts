@@ -16,7 +16,7 @@
  *
  * Drive it from your project's `types.ts`:
  *
- *   import { generateSql } from "dzql/postgres";
+ *   import { generateSql } from "@blueshed/delta/postgres";
  *   import { schema, docs } from "./types";
  *   await Bun.write("init_db/003-tables.sql", generateSql(schema, docs));
  *

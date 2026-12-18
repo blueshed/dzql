@@ -7,7 +7,7 @@
  * listener's LISTEN is a connection of its own.
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import { Pool } from "pg";
+import { Pool } from "@blueshed/delta/postgres";
 import { PGlite } from "@electric-sql/pglite";
 import { createLocal } from "@blueshed/delta/local";
 import { setLogLevel } from "@blueshed/delta/logger";
@@ -101,7 +101,7 @@ describe("a Postgres server: two apps in two schemas of one database, through op
   let admin: Pool;
   const stores: Awaited<ReturnType<typeof openStore>>[] = [];
   const publicHeard: string[] = [];
-  let publicListener: import("pg").PoolClient;
+  let publicListener: import("@blueshed/delta/postgres").PoolClient;
   const drop = () => admin.query("DROP SCHEMA IF EXISTS app_a CASCADE; DROP SCHEMA IF EXISTS app_b CASCADE");
 
   beforeAll(async () => {

@@ -7,7 +7,7 @@
  * for another parser (eta's) to run.
  */
 import { describe, test, expect, beforeAll, afterAll, beforeEach } from "bun:test";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import { splitPath, joinPath } from "@blueshed/delta/core";
 import { createDocListener, docTypeFromDef, defineDoc } from "../../src/postgres";
 import { createWs } from "@blueshed/delta/server";

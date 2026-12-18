@@ -4,7 +4,7 @@
  * (src/cases/path.ts) -- no database to run.
  */
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from "bun:test";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import {
   applyFramework, applySql, createDocListener, docTypeFromDef, exportTables, generateSql, importTables, validateOps,
 } from "../../src/postgres";

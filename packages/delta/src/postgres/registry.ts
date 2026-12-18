@@ -13,7 +13,7 @@
  * types for every WS message -- no other place in the codebase interprets
  * doc-name prefixes.
  */
-import type { Pool } from "pg";
+import type { Pool } from "./pool";
 import type { DocDef } from "./schema";
 import { splitPath, type DeltaOp } from "@blueshed/delta/core";
 import { authless, ownerless, type DeltaAuth } from "@blueshed/delta/auth";

@@ -10,7 +10,7 @@
  * in app-store-pglite.test.ts.
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import { Pool } from "pg";
+import { Pool } from "@blueshed/delta/postgres";
 import { setLogLevel } from "@blueshed/delta/logger";
 import { createTable } from "@blueshed/delta/migrations";
 import { defineDoc, defineSchema, importTables, openStore } from "../../src/postgres";

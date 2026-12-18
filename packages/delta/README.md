@@ -2,8 +2,7 @@
 
 delta keeps documents and tells everyone holding one what changed. Open a document and you're
 subscribed; change it with add, replace or remove on a path, and everyone holding it sees it at
-once. It keeps them in a JSON file or SQLite, with a ledger for undo and history; Postgres is
-[dzql](.claude/skills/delta-doc/reference/postgres.md)'s step. Why documents, and how an app is
+once. It keeps them in a JSON file, SQLite or [Postgres](.claude/skills/delta-doc/reference/postgres.md), with a ledger for undo and history. Why documents, and how an app is
 made around them: [bluetools](https://github.com/blueshed/dzql#how-an-app-is-made).
 
 Delta runs on [Bun](https://bun.sh) and ships TypeScript source.
@@ -82,7 +81,7 @@ Each of these is a page of the skill's [reference](.claude/skills/delta-doc/refe
 
 - **The JSON file, then SQLite** -- carry the rows with `exportTables` / `importTables`; the app
   stays as it is: [*Backends*](.claude/skills/delta-doc/reference/backends.md).
-- **Then Postgres** -- the same definitions on [dzql](https://github.com/blueshed/dzql), compiled:
+- **Then Postgres** -- compile the same definitions with `@blueshed/delta/postgres` and connect to a server using Bun.SQL.
   [*Moving on to Postgres*](.claude/skills/delta-doc/reference/postgres.md).
 - **Upgrades that keep the data** -- the tables are made by a history of migrations from empty;
   change the schema and `delta migrations make` writes the next one (`@blueshed/delta/migrations`):
@@ -104,8 +103,7 @@ Each of these is a page of the skill's [reference](.claude/skills/delta-doc/refe
 
 - **[railroad](https://github.com/blueshed/dzql/tree/main/packages/railroad)** draws a page in the browser: `openDoc`
   gives a document as a railroad signal, and `list()` renders its rows keyed.
-- **[dzql](https://github.com/blueshed/dzql)** is the Postgres step: the same definitions,
-  compiled to stored functions, answering delta's cases.
+- **[dzql](https://github.com/blueshed/dzql)** adds stories, modelling, rendering and CLI commands for Delta's Postgres backend.
 - **[paintbrush](https://github.com/blueshed/dzql/tree/main/packages/create-blueshed/template)** is a starting
   website, its page drawn in the browser. `bun create blueshed my-app` makes one.
 - **[dzql's rendering](https://github.com/blueshed/dzql/tree/main/packages/dzql)** makes live

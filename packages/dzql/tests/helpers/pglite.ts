@@ -2,7 +2,7 @@
 // wants one. `sharedPglite()` hands each file the same database with its `public` schema dropped
 // and made again, so nothing of the file before it is left; the pool's `end()` keeps it open for
 // the next file (it closes as the process ends).
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import type { PGlite } from "@electric-sql/pglite";
 import { openPglite, pglitePool } from "../../src/postgres/pglite";
 

@@ -15,7 +15,7 @@
  * behind delta's back, so nothing is versioned, logged or broadcast, and a
  * page holding the todos open is not told (run.ts shows it).
  */
-import type { Pool, PoolClient } from "pg";
+import type { Pool, PoolClient } from "@blueshed/delta/postgres";
 import type { Identity } from "./setup";
 
 async function withIdentity<T>(

@@ -5,7 +5,7 @@
  * `acceptCases`, in writes.test.ts.
  */
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import { applyFramework, applySql, createDocListener, docTypeFromDef, generateSql } from "../../src/postgres";
 import { openPglite } from "../../src/postgres/pglite";
 import { createLocal } from "@blueshed/delta/local";

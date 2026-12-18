@@ -17,7 +17,7 @@ BEGIN
 END $$;
 ```
 
-The functions are in `packages/dzql/src/sql/001a–001g-*.sql`, applied in order (`postgres.md`), each
+The functions are in `packages/delta/src/sql/001a–001g-*.sql`, applied in order (`postgres.md`), each
 `SECURITY INVOKER` but the fan-out (`_delta_holders`) and the serials. `generateSql` replaces
 some of their helpers with SQL compiled for your documents (`postgres.md`, "Compiled SQL"); the
 functions you call stay these:
@@ -70,7 +70,7 @@ functions you call stay these:
   the fan-out (`_delta_holders`, names only), the holds a write is asked once it is done
   (`_delta_refs_hold`, `_delta_overlaps_hold`: a refusal, never a row), and a named add (an id the writer chose), judged by
   the session's role's privileges on the table (`_delta_serial_new` / `_delta_serial_past`,
-  `packages/dzql/src/compile/lookups.ts`). Each pins the path it was applied with, `pg_temp` last.
+  `packages/delta/src/compile/lookups.ts`). Each pins the path it was applied with, `pg_temp` last.
 - Never edit `001*`, nor `_delta_collections` by hand: `generateSql` fills it. `_delta_docs` is a
   row type now (`_delta_find_doc`'s, compiled): nothing fills or reads its table.
 - Tables need `seq_<table>` sequences: `generateSql` makes them; do not hand-write tables.

@@ -7,7 +7,7 @@
  * `seq_<table>` serial, `_delta_collections`). Two processes starting at once
  * take turns on an advisory lock, so each migration runs once.
  */
-import type { Pool, PoolClient } from "pg";
+import type { Pool, PoolClient } from "./pool";
 import { q } from "@blueshed/delta/backend";
 import { appOf, fenced, runMigrations, statusOf, type MigrateOptions, type MigrateResult, type Migration, type MigrationStatus, type Store } from "@blueshed/delta/backend";
 import { schemaOf } from "@blueshed/delta/migrations";
@@ -135,6 +135,7 @@ function store(client: PoolClient, app: string, collections?: string, { lockTime
     },
     async has(tx, id) { return (await tx.query("SELECT 1 FROM delta_migrations WHERE app = $1 AND id = $2", [app, id])).rows.length > 0; },
     async record(tx, id, at) { await tx.query("INSERT INTO delta_migrations (app, id, ran_at) VALUES ($1, $2, $3)", [app, id, at]); },
+    fenceAhead: () => fenceAhead(client, app, collections, lockTimeout),
     async fence(tx) {
       if (!(await regclass(tx, "_delta_ledger"))) return;
       // the entries since the fence ahead of it (fenceAhead): each of the app's made not undoable
@@ -210,9 +211,6 @@ export function migrate(pool: Pool, migrations: Migration<PoolClient>[], options
   return withClient(pool, async (client) => {
     const app = appOf(options);
     const runs = store(client, app, fenced(options), options);
-    // a migration to run: the app's ledger fenced ahead of it, outside the transaction that alters its tables
-    const status = await statusOf(runs, migrations, options);
-    if (!status.fresh && status.pending.length > 0) await fenceAhead(client, app, fenced(options), options.lockTimeout ?? 5000);
     return runMigrations(runs, migrations, options);
   });
 }

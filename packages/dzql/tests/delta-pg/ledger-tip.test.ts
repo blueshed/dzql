@@ -9,7 +9,7 @@
  * long history costs about what it costs on a short one.
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import { setLogLevel } from "@blueshed/delta/logger";
 import { applyFramework, applySql, defineDoc, defineSchema, generateSql } from "../../src/postgres";
 import { openPglite } from "../../src/postgres/pglite";

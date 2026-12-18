@@ -6,7 +6,7 @@
  *   DELTA_LAW_SEEDS=20 DELTA_LAW_STEPS=1000 bun test tests/law-driver.test.ts
  */
 import { describe, test } from "bun:test";
-import type { Pool } from "pg";
+import type { Pool } from "@blueshed/delta/postgres";
 import { applyFramework, applySql, createDocListener, docTypeFromDef, generateSql, importTables } from "../../src/postgres";
 import { openPglite } from "../../src/postgres/pglite";
 import { quietOn } from "../helpers/pglite";

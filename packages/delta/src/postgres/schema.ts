@@ -7,7 +7,7 @@
  * types and adds the Postgres helpers that hit the live database
  * (ops-log pruning, op validation).
  */
-import type { Pool } from "pg";
+import type { Pool } from "./pool";
 import { type DeltaOp, joinPath, splitPath } from "@blueshed/delta/core";
 import {
   holdsField,
